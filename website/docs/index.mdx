@@ -1,0 +1,248 @@
+---
+pageType: custom
+title: Android Publisher · 国内 6 大应用商店发版工作台
+---
+
+import { withBase } from 'rspress/runtime';
+
+export function HomeLanding() {
+  const stores = [
+    { name: '华为', icon: '/stores/huawei.svg' },
+    { name: '小米', icon: '/stores/xiaomi.png' },
+    { name: 'OPPO', icon: '/stores/oppo.png' },
+    { name: 'VIVO', icon: '/stores/vivo.png' },
+    { name: '荣耀', icon: '/stores/honor.png' },
+    { name: '腾讯应用宝', icon: '/stores/tencent.svg' },
+  ];
+
+  const capabilities = [
+    {
+      title: '6 路并发直传与发布预检',
+      desc: '纯 Rust 原生实现 6 家开放平台接口，提交前离线核验包名、签名指纹与版本号，单店失败可独立重试。',
+      href: '/guide/publish-workflow',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M22 2 11 13" />
+          <path d="m22 2-7 20-4-9-9-4 20-7z" />
+        </svg>
+      ),
+    },
+    {
+      title: '拖入 APK 本地解析与图标提取',
+      desc: '无需 JDK 或 aapt，纯 Rust 解析包名、ABI、SHA-256 签名与真实 App Logo，兼顾单包发多店与多渠道分包。',
+      href: '/guide/publish-workflow',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M12 2 3 7v10l9 5 9-5V7l-9-5z" />
+          <path d="M12 22V12" />
+          <path d="m3 7 9 5 9-5" />
+        </svg>
+      ),
+    },
+    {
+      title: '过审 1 分钟自动推送',
+      desc: '托盘后台最低 1 分钟盯审，过审上线或被拒立即点名推送至 Telegram、企业微信、飞书与钉钉，支持多群并发。',
+      href: '/guide/notifications',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M6 8a6 6 0 0 1 12 0c0 7 3 9 3 9H3s3-2 3-9" />
+          <path d="M10.3 21a1.94 1.94 0 0 0 3.4 0" />
+        </svg>
+      ),
+    },
+    {
+      title: '本地多渠道构建与日志流',
+      desc: '内置 Flutter（兼容 FVM）与自定义脚本构建器，实时筛选错误与警告日志，构建产物与 mapping.txt 自动归档。',
+      href: '/guide/publish-workflow',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <polyline points="4 17 10 11 4 5" />
+          <line x1="12" y1="19" x2="20" y2="19" />
+        </svg>
+      ),
+    },
+    {
+      title: '局域网扫码分发与 OSS 同步',
+      desc: '内置局域网 HTTP 下载服务，同 Wi-Fi 测试机扫码直接安装；原生支持阿里云 OSS 并发上传与 CDN 链接复制。',
+      href: '/guide/distribution-oss',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="3" y="3" width="7" height="7" rx="1" />
+          <rect x="14" y="3" width="7" height="7" rx="1" />
+          <rect x="3" y="14" width="7" height="7" rx="1" />
+          <path d="M14 14h3v3h-3zM18 18h3v3h-3zM14 20h2" />
+        </svg>
+      ),
+    },
+    {
+      title: '本地加密保险库与跨机迁移',
+      desc: '密钥经 AES-256-GCM 加密存盘并采用 0600 独立主密钥零弹窗运行；支持同公司多应用复用密钥与 .apvault 换机。',
+      href: '/guide/security-faq',
+      icon: (
+        <svg className="ap-cap-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <rect x="5" y="11" width="14" height="10" rx="2" />
+          <path d="M8 11V7a4 4 0 0 1 8 0v4" />
+        </svg>
+      ),
+    },
+  ];
+
+  return (
+    <main className="ap-home">
+      <section className="ap-hero">
+        <div className="ap-hero-meta">
+          <span className="ap-live-dot" aria-hidden="true" />
+          <span>Rust + Tauri 2 · macOS 5.9 MB · Windows 3.4 MB · 零云端中转</span>
+        </div>
+
+        <h1 className="ap-hero-title">国内 6 大应用商店发版工作台</h1>
+
+        <p className="ap-hero-sub">
+          直连华为、小米、OPPO、VIVO、荣耀与腾讯应用宝开放平台，在本地完成 APK 解析、6 路并发提审、局域网扫码分发与 1 分钟过审通知。
+        </p>
+
+        <div className="ap-hero-actions">
+          <a className="ap-btn ap-btn-primary" href={withBase('/guide/getting-started')}>
+            阅读操作手册
+          </a>
+          <a
+            className="ap-btn ap-btn-secondary"
+            href="https://github.com/liudonjun/android-publisher-releases/releases/latest"
+            target="_blank"
+            rel="noreferrer"
+          >
+            <span>下载最新版</span>
+            <span className="ap-btn-meta">macOS / Win</span>
+          </a>
+        </div>
+      </section>
+
+      <section aria-label="工作台主界面预览">
+        <div className="ap-stage">
+          <img
+            className="only-dark"
+            src={withBase('/preview-dashboard-dark.png')}
+            alt="Android Publisher 工作台总览暗色模式"
+          />
+          <img
+            className="only-light"
+            src={withBase('/preview-dashboard-light.png')}
+            alt="Android Publisher 工作台总览浅色模式"
+          />
+        </div>
+        <div className="ap-caption-bar">
+          <span>工作台总览 · 界面为脱敏演示数据，右上角可切换暗 / 浅色外观</span>
+          <span>
+            快捷操作 <span className="ap-kbd">⌘K</span> 命令面板 · <span className="ap-kbd">⌘R</span> 刷新审核
+          </span>
+        </div>
+      </section>
+
+      <section className="ap-section" aria-label="支持的应用商店">
+        <div className="ap-section-head">
+          <h2 className="ap-section-title">原生直连 6 家国内应用市场</h2>
+          <a className="ap-section-link" href={withBase('/guide/stores-setup')}>
+            查看凭证配置指南 →
+          </a>
+        </div>
+        <div className="ap-stores-grid">
+          {stores.map((store) => (
+            <a
+              key={store.name}
+              className="ap-store-tile"
+              href={withBase('/guide/stores-setup')}
+            >
+              <img
+                className="ap-store-logo"
+                src={withBase(store.icon)}
+                alt={store.name}
+                width={24}
+                height={24}
+              />
+              <span className="ap-store-name">{store.name}</span>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="ap-section" aria-label="核心能力">
+        <div className="ap-section-head">
+          <h2 className="ap-section-title">从打包、自测到过审通知的完整闭环</h2>
+          <a className="ap-section-link" href={withBase('/guide/getting-started')}>
+            全部 6 篇手册 →
+          </a>
+        </div>
+        <div className="ap-caps-grid">
+          {capabilities.map((item) => (
+            <a key={item.title} className="ap-cap-card" href={withBase(item.href)}>
+              <div className="ap-cap-top">
+                {item.icon}
+                <h3 className="ap-cap-title">{item.title}</h3>
+              </div>
+              <p className="ap-cap-desc">{item.desc}</p>
+            </a>
+          ))}
+        </div>
+      </section>
+
+      <section className="ap-section" aria-label="核心工作流预览">
+        <div className="ap-section-head">
+          <h2 className="ap-section-title">高频发版与内测场景</h2>
+          <a className="ap-section-link" href={withBase('/guide/publish-workflow')}>
+            了解发版工作流 →
+          </a>
+        </div>
+        <div className="ap-dual-grid">
+          <div className="ap-shot-card">
+            <div className="ap-shot-frame">
+              <img
+                src={withBase('/preview-publish-dark.png')}
+                alt="渠道发布与 6 商店自动匹配"
+              />
+            </div>
+            <div className="ap-shot-meta">
+              <strong>渠道发布与发布前预检</strong>
+              <span>自动匹配各商店渠道包，或直接拖入 uni-app 通用包并发提交</span>
+            </div>
+          </div>
+          <div className="ap-shot-card">
+            <div className="ap-shot-frame">
+              <img
+                src={withBase('/preview-distribution-dark.png')}
+                alt="局域网扫码分发与版本库归档"
+              />
+            </div>
+            <div className="ap-shot-meta">
+              <strong>局域网扫码与版本归档</strong>
+              <span>同 Wi-Fi 测试机扫码安装，归档 ProGuard mapping.txt 并同步至阿里云 OSS</span>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section className="ap-section" aria-label="获取安装包">
+        <div className="ap-download-bar">
+          <div className="ap-download-copy">
+            <h3>开始使用 Android Publisher</h3>
+            <p>提供 macOS（Apple Silicon / Intel）与 Windows 64 位安装包，后续支持 Ed25519 验签应用内热更新。</p>
+          </div>
+          <div className="ap-hero-actions">
+            <a
+              className="ap-btn ap-btn-primary"
+              href="https://github.com/liudonjun/android-publisher-releases/releases/latest"
+              target="_blank"
+              rel="noreferrer"
+            >
+              前往 Releases 下载
+            </a>
+            <a className="ap-btn ap-btn-secondary" href={withBase('/guide/stores-setup')}>
+              配置 6 家商店密钥
+            </a>
+          </div>
+        </div>
+      </section>
+    </main>
+  );
+}
+
+<HomeLanding />

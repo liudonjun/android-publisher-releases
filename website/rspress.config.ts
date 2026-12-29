@@ -4,28 +4,46 @@ import { defineConfig } from 'rspress/config';
 export default defineConfig({
   root: path.join(__dirname, 'docs'),
   base: '/android-publisher-releases/',
-  lang: 'zh',
+  lang: 'zh-Hans',
   title: 'Android Publisher',
-  description: '国内安卓 6 大应用商店一站式构建、并发提审与 1 分钟过审推送桌面工作台操作手册',
+  description: '国内 6 大安卓应用商店发版工作台与操作手册（华为、小米、OPPO、VIVO、荣耀、腾讯应用宝）',
   icon: '/logo.png',
   logo: '/logo.png',
   logoText: 'Android Publisher',
   globalStyles: path.join(__dirname, 'styles/index.css'),
+  head: [
+    ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
+    ['link', { rel: 'preconnect', href: 'https://fonts.gstatic.com', crossorigin: '' }],
+    [
+      'link',
+      {
+        rel: 'stylesheet',
+        href: 'https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500&family=Noto+Sans+SC:wght@400;500;600;700&display=swap',
+      },
+    ],
+  ],
   themeConfig: {
     darkMode: true,
     enableScrollToTop: true,
     outlineTitle: '本页目录',
     prevPageText: '上一篇',
     nextPageText: '下一篇',
-    searchPlaceholderText: '搜索文档、商店配置或报错…',
+    searchPlaceholderText: '搜索文档',
     searchNoResultsText: '未找到相关内容',
-    searchSuggestedQueryText: '请尝试更换关键词，例如「小米」「Telegram」「xattr」',
+    searchSuggestedQueryText: '尝试搜索商店名称或功能关键词，如 小米、Telegram、xattr',
     lastUpdated: true,
     lastUpdatedText: '最后更新',
     nav: [
       { text: '快速上手', link: '/guide/getting-started', activeMatch: '/guide/getting-started' },
-      { text: '操作手册', link: '/guide/stores-setup', activeMatch: '/guide/(stores-setup|publish-workflow|notifications|distribution-oss|security-faq)' },
-      { text: '下载安装包', link: 'https://github.com/liudonjun/android-publisher-releases/releases/latest' },
+      {
+        text: '操作手册',
+        link: '/guide/stores-setup',
+        activeMatch: '/guide/(stores-setup|publish-workflow|notifications|distribution-oss|security-faq)',
+      },
+      {
+        text: '下载',
+        link: 'https://github.com/liudonjun/android-publisher-releases/releases/latest',
+      },
     ],
     sidebar: {
       '/guide/': [
@@ -40,7 +58,7 @@ export default defineConfig({
           text: '核心工作流',
           items: [
             { text: '发版工作流与本地打包', link: '/guide/publish-workflow' },
-            { text: '过审 1 分钟推送与 Telegram', link: '/guide/notifications' },
+            { text: '过审 1 分钟推送与 Webhook', link: '/guide/notifications' },
             { text: '局域网扫码与阿里云 OSS', link: '/guide/distribution-oss' },
           ],
         },
@@ -60,7 +78,7 @@ export default defineConfig({
       },
     ],
     footer: {
-      message: '纯 Rust + Tauri 2 原生跨平台桌面端 · 零中转服务器 · 本地加密保险库',
+      message: 'Android Publisher · 纯 Rust + Tauri 2 本地跨平台客户端',
     },
   },
 });
