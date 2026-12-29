@@ -1,9 +1,12 @@
 import * as path from 'node:path';
 import { defineConfig } from 'rspress/config';
 
+const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
+const docsBase = process.env.DOCS_BASE || (isVercel ? '/' : '/android-publisher-releases/');
+
 export default defineConfig({
   root: path.join(__dirname, 'docs'),
-  base: '/android-publisher-releases/',
+  base: docsBase,
   lang: 'zh-Hans',
   title: 'Android Publisher',
   description: '国内 6 大安卓应用商店发版工作台与操作手册（华为、小米、OPPO、VIVO、荣耀、腾讯应用宝）',
