@@ -6,10 +6,10 @@
 
   <p>
     <a href="https://github.com/liudonjun/android-publisher-releases/releases/latest">
-      <img src="https://img.shields.io/github/v/release/liudonjun/android-publisher-releases?style=flat-square&color=3b82f6&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC" alt="Latest Release" />
+      <img src="https://img.shields.io/github/v/release/liudonjun/android-publisher-releases?style=flat-square&color=3b82f6&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&cacheSeconds=300" alt="Latest Release" />
     </a>
     <a href="https://github.com/liudonjun/android-publisher-releases/releases">
-      <img src="https://img.shields.io/github/downloads/liudonjun/android-publisher-releases/total?style=flat-square&color=10b981&label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD" alt="Total Downloads" />
+      <img src="https://img.shields.io/github/downloads/liudonjun/android-publisher-releases/total?style=flat-square&color=10b981&label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&cacheSeconds=300" alt="Total Downloads" />
     </a>
     <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-6366f1?style=flat-square" alt="Platforms" />
     <img src="https://img.shields.io/badge/Built%20with-Rust%20%2B%20Tauri%202-f97316?style=flat-square" alt="Rust + Tauri 2" />
