@@ -1,0 +1,4 @@
+.DS_Store
+website/node_modules
+website/doc_build
+website/.rspress
