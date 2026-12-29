@@ -5,8 +5,11 @@
   <p>纯 Rust + Tauri 2 原生驱动 · 安装包仅 ~6 MB · 零运行依赖 · 本地 AES-256-GCM 加密保险库</p>
 
   <p>
+    <a href="https://apd.ygjoon.com/">
+      <img src="https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99%E4%B8%8E%E6%89%8B%E5%86%8C-apd.ygjoon.com-16a34a?style=flat-square" alt="Official Site" />
+    </a>
     <a href="https://liudonjun.github.io/android-publisher-releases/">
-      <img src="https://img.shields.io/badge/%E5%9C%A8%E7%BA%BF%E6%93%8D%E4%BD%9C%E6%89%8B%E5%86%8C-Rspress-16a34a?style=flat-square" alt="Online Docs" />
+      <img src="https://img.shields.io/badge/%E5%A4%87%E7%94%A8%E6%96%87%E6%A1%A3-GitHub%20Pages-059669?style=flat-square" alt="GitHub Pages Mirror" />
     </a>
     <a href="https://github.com/liudonjun/android-publisher-releases/releases/latest">
       <img src="https://img.shields.io/github/v/release/liudonjun/android-publisher-releases?style=flat-square&color=16a34a&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&cacheSeconds=300" alt="Latest Release" />
@@ -20,7 +23,7 @@
   </p>
 
   <p>
-    <a href="https://liudonjun.github.io/android-publisher-releases/"><strong>📖 在线操作手册</strong></a> ·
+    <a href="https://apd.ygjoon.com/"><strong>📖 官方文档与手册</strong></a>（<a href="https://liudonjun.github.io/android-publisher-releases/">备用镜像</a>） ·
     <a href="#-下载安装"><strong>立即下载</strong></a> ·
     <a href="#-界面预览">界面预览</a> ·
     <a href="#-核心能力">核心能力</a> ·
