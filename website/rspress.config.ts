@@ -9,7 +9,7 @@ export default defineConfig({
   base: docsBase,
   lang: 'zh-Hans',
   title: 'App Publisher',
-  description: 'Android 6 大商店 · 鸿蒙应用 · 元服务一站式本地发版工作台与操作手册',
+  description: 'Android 6 大商店 · 鸿蒙应用 / 元服务 · iOS App Store 一站式本地发版工作台与操作手册',
   icon: '/logo.png',
   logo: '/logo.png',
   logoText: 'App Publisher',
@@ -54,7 +54,7 @@ export default defineConfig({
           text: '入门指南',
           items: [
             { text: '快速上手与安装', link: '/guide/getting-started' },
-            { text: '6 大商店凭证配置', link: '/guide/stores-setup' },
+            { text: '全平台商店与 AGC/ASC 凭证', link: '/guide/stores-setup' },
           ],
         },
         {

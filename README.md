@@ -1,7 +1,7 @@
 <div align="center">
   <img src="assets/logo.png" alt="App Publisher Logo" width="108" height="108" />
   <h1>App Publisher</h1>
-  <p><strong>Android 6 大商店 · 鸿蒙应用 · 元服务一站式本地构建、提审与极速盯审桌面工作台</strong></p>
+  <p><strong>Android 6 大商店 · 鸿蒙应用 / 元服务 · iOS App Store 一站式本地构建、提审与极速盯审工作台</strong></p>
   <p>纯 Rust + Tauri 2 原生驱动 · 安装包仅 ~6 MB · 零运行依赖 · 本地 AES-256-GCM 加密保险库</p>
 
   <p>
@@ -105,7 +105,8 @@
 
 | 应用商店 | 并发上传 APK | 更新日志 | 实时审核状态 | 驳回原因 / 待审版本 | 官方开发者后台 |
 | :--- | :---: | :---: | :---: | :---: | :--- |
-| **华为 AppGallery** | ✅ | ✅ | ✅ | ✅ | [华为开发者联盟](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html) |
+| **华为 AppGallery** | ✅（APK / 鸿蒙 `.app` / 元服务 `.app`） | ✅ | ✅ | ✅（含 AGC v3 驳回意见） | [华为开发者联盟](https://developer.huawei.com/consumer/cn/service/josp/agc/index.html) |
+| **Apple App Store** | ✅（`.ipa` · 提审 / TestFlight） | ✅ | ✅ | ✅（纯 Rust ES256 JWT 直连） | [App Store Connect](https://appstoreconnect.apple.com/apps) |
 | **小米应用商店** | ✅ | ✅ | ✅ | ✅（智能识别驳回与待审版本） | [小米开放平台](https://dev.mi.com/platform/console) |
 | **OPPO 软件商店** | ✅ | ✅ | ✅ | ✅ | [OPPO 开放平台](https://open.oppomobile.com/) |
 | **VIVO 应用商店** | ✅ | ✅ | ✅ | ✅ | [VIVO 开放平台](https://dev.vivo.com.cn/) |

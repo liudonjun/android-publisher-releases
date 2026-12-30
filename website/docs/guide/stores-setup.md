@@ -99,6 +99,39 @@
 
 ---
 
+## 7. 鸿蒙应用 & 鸿蒙元服务（华为 AGC v3）
+
+- **适用平台**：`harmonyos`（HarmonyOS 5+ 原生 ArkTS / Flutter 鸿蒙化）与 `atomic_service`（元服务）。
+- **凭证复用**：直接复用上方 **华为 Connect API** 团队级 `client_id` 与 `client_secret` 即可（无需单独建一套 API 客户端）；可选填写 `app_id`（留空自动按 `packageName` + `packageTypes=7` 查询）。
+
+:::warning 鸿蒙 / 元服务提审注意点
+1. **必须上传正式 Release 签名的 `.app` 文件**：华为 AGC 不允许上传 `.hap` 或 debug 签名包，客户端在本地构建与发版前预检阶段会自动校验并拦截。
+2. **元服务首次提审主标签**：若提审返回 `no main tag`，前往华为 AGC 控制台「应用信息 / 版本信息 → 应用分类与标签」勾选一个「主标签」保存后重试即可，后续版本自动继承。
+:::
+
+---
+
+## 8. Apple App Store（iOS / TestFlight）
+
+- **开发者后台**：[App Store Connect · API 密钥](https://appstoreconnect.apple.com/access/integrations/api)
+- **申请入口**：`用户和访问 → 集成 → App Store Connect API → 团队密钥（Team Keys） → 生成 API 密钥`（权限选「App 管理」或「管理员」，`.p8` 私钥仅可下载一次请妥善保存）。
+
+| 参数名 | 说明 | 敏感加密 |
+| :--- | :--- | :---: |
+| `issuer_id` | 团队密钥页顶部的 Issuer ID（UUID 格式） | 否 |
+| `key_id` | 10 位 API Key ID（同时出现在文件名 `AuthKey_<KeyID>.p8` 中） | 否 |
+| `private_key` | `.p8` 私钥内容（点击「选择 .p8 私钥文件」一键导入） | 是 |
+| `app_id` | Apple App ID（可选，留空自动按 Bundle ID 查询） | 否 |
+| `submit_mode` | `review`（完整提交 App Store 审核）或 `testflight`（仅上传 TestFlight） | 否 |
+| `release_type` | `AFTER_APPROVAL`（过审自动上架）或 `MANUAL`（过审后手动发布） | 否 |
+
+:::tip 跨平台能力说明
+- **审核状态查询、1 分钟高频盯审与群机器人推送**：采用纯 Rust ES256 JWT 直连 App Store Connect API，**macOS 与 Windows 均可使用**。
+- **本地打包与 `.ipa` 上传**：需在 macOS 上配合 Xcode（`xcodebuild` / `xcrun altool`）执行，全程自动通过 `.p8` 临时隔离密钥完成签名与上传，免 Apple ID 密码和 2FA。
+:::
+
+---
+
 ## 多应用一键复用共享密钥
 
 同一主体下有多个 App 时，无需重复粘贴 6 家密钥：

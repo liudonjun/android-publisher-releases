@@ -1,13 +1,14 @@
 ---
 pageType: custom
-title: App Publisher · 安卓 & 鸿蒙多端应用发版工作台
+title: App Publisher · 安卓 / 鸿蒙 / iOS 全端应用发版工作台
 ---
 
 import { withBase } from 'rspress/runtime';
 
 export function HomeLanding() {
   const stores = [
-    { name: '华为', icon: '/stores/huawei.svg' },
+    { name: '华为 · 鸿蒙', icon: '/stores/huawei.svg' },
+    { name: 'App Store', icon: '/stores/appstore.svg' },
     { name: '小米', icon: '/stores/xiaomi.png' },
     { name: 'OPPO', icon: '/stores/oppo.png' },
     { name: 'VIVO', icon: '/stores/vivo.png' },
@@ -95,10 +96,10 @@ export function HomeLanding() {
           <span>Rust + Tauri 2 · macOS 5.9 MB · Windows 3.4 MB · 零云端中转</span>
         </div>
 
-        <h1 className="ap-hero-title">安卓 &amp; 鸿蒙多端应用发版工作台</h1>
+        <h1 className="ap-hero-title">安卓 · 鸿蒙 · iOS 全端应用发版工作台</h1>
 
         <p className="ap-hero-sub">
-          直连华为（含鸿蒙应用与元服务 AGC v3）、小米、OPPO、VIVO、荣耀与腾讯应用宝开放平台，在本地完成打包解析、并发提审、局域网扫码分发与 1 分钟过审通知。
+          直连国内 6 大安卓商店、华为鸿蒙/元服务 AGC v3 与 Apple App Store Connect API，在本地一站式完成构建打包、签名解析预检、自动提审与 1 分钟过审推送。
         </p>
 
         <div className="ap-hero-actions">
@@ -140,7 +141,7 @@ export function HomeLanding() {
 
       <section className="ap-section" aria-label="支持的应用商店">
         <div className="ap-section-head">
-          <h2 className="ap-section-title">原生直连 6 家国内应用市场</h2>
+          <h2 className="ap-section-title">原生直连 Android · 鸿蒙 · iOS 主流应用市场</h2>
           <a className="ap-section-link" href={withBase('/guide/stores-setup')}>
             查看凭证配置指南 →
           </a>
