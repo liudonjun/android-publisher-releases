@@ -1,29 +1,29 @@
 # 快速上手与安装
 
-只需 **3 分钟**即可完成安装并配置好你的第一个 Android 应用。
+只需 **3 分钟**即可完成安装并配置好你的第一个 Android / 鸿蒙应用或元服务。
 
 ## 1. 下载对应平台安装包
 
-前往 [GitHub Releases 最新版本页](https://github.com/liudonjun/android-publisher-releases/releases/latest) 下载：
+前往 [GitHub Releases 最新版本页](https://github.com/liudonjun/app-publisher-releases/releases/latest) 下载：
 
 | 平台 | 芯片 / 系统 | 安装包文件名 | 体积参考 |
 | :--- | :--- | :--- | :---: |
-| **macOS** | Apple Silicon（M1 / M2 / M3 / M4） | `Android.Publisher_*_aarch64.dmg` | ~5.9 MB |
-| **macOS** | Intel（x86_64） | `Android.Publisher_*_x64.dmg` | ~6.2 MB |
-| **Windows** | 64 位（Windows 10 / 11，推荐） | `Android.Publisher_*_x64-setup.exe` | ~3.4 MB |
-| **Windows** | 64 位（企业 MSI 静默部署） | `Android.Publisher_*_x64_en-US.msi` | ~4.6 MB |
+| **macOS** | Apple Silicon（M1 / M2 / M3 / M4） | `App.Publisher_*_aarch64.dmg` | ~5.9 MB |
+| **macOS** | Intel（x86_64） | `App.Publisher_*_x64.dmg` | ~6.2 MB |
+| **Windows** | 64 位（Windows 10 / 11，推荐） | `App.Publisher_*_x64-setup.exe` | ~3.4 MB |
+| **Windows** | 64 位（企业 MSI 静默部署） | `App.Publisher_*_x64_en-US.msi` | ~4.6 MB |
 
 :::tip macOS 首次打开提示「已损坏」或「无法验证开发者」？
 因为开源免费分发版本尚未购买 Apple Developer 商业公证证书，macOS Gatekeeper 会拦截浏览器下载的 `.app`。将应用拖入 `Applications` 后，在终端执行下面一行命令移除隔离属性即可正常打开：
 
 ```bash
-xattr -cr "/Applications/Android Publisher.app"
+xattr -cr "/Applications/App Publisher.app"
 ```
 :::
 
 ## 2. 创建第一个应用
 
-打开 Android Publisher 后，可以通过 **三种方式** 快速创建应用：
+打开 App Publisher 后，可以通过 **三种方式** 快速创建应用：
 
 1. **拖拽 APK 自动建应用（最快）**：直接将本机任意一个 `.apk` 文件拖进窗口，客户端会自动解析 `applicationId`（包名）、版本号、ABI 架构与 App 真实图标，一键建好应用骨架。
 2. **表单新建**：进入左侧 **「应用配置 → 新建 / 导入应用」**，填写应用包名、显示名称与构建模式（uni-app 云打包选 `uni-app` 或 `仅本地 APK 发布`，Flutter 项目选 `Flutter`）。

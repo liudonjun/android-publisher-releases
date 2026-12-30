@@ -1,21 +1,21 @@
 <div align="center">
-  <img src="assets/logo.png" alt="Android Publisher Logo" width="108" height="108" />
-  <h1>Android Publisher</h1>
-  <p><strong>国内安卓多渠道一站式构建、6 大应用商店并发提审与极速盯审桌面工作台</strong></p>
+  <img src="assets/logo.png" alt="App Publisher Logo" width="108" height="108" />
+  <h1>App Publisher</h1>
+  <p><strong>Android 6 大商店 · 鸿蒙应用 · 元服务一站式本地构建、提审与极速盯审桌面工作台</strong></p>
   <p>纯 Rust + Tauri 2 原生驱动 · 安装包仅 ~6 MB · 零运行依赖 · 本地 AES-256-GCM 加密保险库</p>
 
   <p>
     <a href="https://apd.ygjoon.com/">
       <img src="https://img.shields.io/badge/%E5%AE%98%E6%96%B9%E7%BD%91%E7%AB%99%E4%B8%8E%E6%89%8B%E5%86%8C-apd.ygjoon.com-16a34a?style=flat-square" alt="Official Site" />
     </a>
-    <a href="https://liudonjun.github.io/android-publisher-releases/">
+    <a href="https://liudonjun.github.io/app-publisher-releases/">
       <img src="https://img.shields.io/badge/%E5%A4%87%E7%94%A8%E6%96%87%E6%A1%A3-GitHub%20Pages-059669?style=flat-square" alt="GitHub Pages Mirror" />
     </a>
-    <a href="https://github.com/liudonjun/android-publisher-releases/releases/latest">
-      <img src="https://img.shields.io/github/v/release/liudonjun/android-publisher-releases?style=flat-square&color=16a34a&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&cacheSeconds=300" alt="Latest Release" />
+    <a href="https://github.com/liudonjun/app-publisher-releases/releases/latest">
+      <img src="https://img.shields.io/github/v/release/liudonjun/app-publisher-releases?style=flat-square&color=16a34a&label=%E6%9C%80%E6%96%B0%E7%89%88%E6%9C%AC&cacheSeconds=300" alt="Latest Release" />
     </a>
-    <a href="https://github.com/liudonjun/android-publisher-releases/releases">
-      <img src="https://img.shields.io/github/downloads/liudonjun/android-publisher-releases/total?style=flat-square&color=2563eb&label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&cacheSeconds=300" alt="Total Downloads" />
+    <a href="https://github.com/liudonjun/app-publisher-releases/releases">
+      <img src="https://img.shields.io/github/downloads/liudonjun/app-publisher-releases/total?style=flat-square&color=2563eb&label=%E7%B4%AF%E8%AE%A1%E4%B8%8B%E8%BD%BD&cacheSeconds=300" alt="Total Downloads" />
     </a>
     <img src="https://img.shields.io/badge/Platform-macOS%20%7C%20Windows-52525b?style=flat-square" alt="Platforms" />
     <img src="https://img.shields.io/badge/Size-~5.9%20MB%20%2F%203.4%20MB-0ea5e9?style=flat-square" alt="Lightweight" />
@@ -23,7 +23,7 @@
   </p>
 
   <p>
-    <a href="https://apd.ygjoon.com/"><strong>📖 官方文档与手册</strong></a>（<a href="https://liudonjun.github.io/android-publisher-releases/">备用镜像</a>） ·
+    <a href="https://apd.ygjoon.com/"><strong>📖 官方文档与手册</strong></a>（<a href="https://liudonjun.github.io/app-publisher-releases/">备用镜像</a>） ·
     <a href="#-下载安装"><strong>立即下载</strong></a> ·
     <a href="#-界面预览">界面预览</a> ·
     <a href="#-核心能力">核心能力</a> ·
@@ -40,7 +40,7 @@
   <picture>
     <source media="(prefers-color-scheme: dark)" srcset="assets/preview-dashboard-dark.png" />
     <source media="(prefers-color-scheme: light)" srcset="assets/preview-dashboard-light.png" />
-    <img src="assets/preview-dashboard-dark.png" alt="Android Publisher 工作台总览（支持暗色 / 浅色自适应主题）" width="100%" />
+    <img src="assets/preview-dashboard-dark.png" alt="App Publisher 工作台总览（支持暗色 / 浅色自适应主题）" width="100%" />
   </picture>
   <sub>工作台总览（随 GitHub 主题自动切换暗色 / 浅色视图 · 界面为脱敏演示数据）</sub>
 </div>
@@ -49,14 +49,14 @@
 
 ## 📦 下载安装
 
-前往 **[GitHub Releases 最新版本页面](https://github.com/liudonjun/android-publisher-releases/releases/latest)**，按系统与芯片选择对应安装包：
+前往 **[GitHub Releases 最新版本页面](https://github.com/liudonjun/app-publisher-releases/releases/latest)**，按系统与芯片选择对应安装包：
 
 | 平台 | 架构 / 适用场景 | 推荐安装包 | 体积参考 |
 | :--- | :--- | :--- | :---: |
-| **macOS** | Apple Silicon（M1 / M2 / M3 / M4） | `Android.Publisher_*_aarch64.dmg` | ~5.9 MB |
-| **macOS** | Intel（x86_64） | `Android.Publisher_*_x64.dmg` | ~6.2 MB |
-| **Windows** | 64 位（Windows 10 / 11，推荐） | `Android.Publisher_*_x64-setup.exe` | ~3.4 MB |
-| **Windows** | 64 位（企业 MSI 部署） | `Android.Publisher_*_x64_en-US.msi` | ~4.6 MB |
+| **macOS** | Apple Silicon（M1 / M2 / M3 / M4） | `App.Publisher_*_aarch64.dmg` | ~5.9 MB |
+| **macOS** | Intel（x86_64） | `App.Publisher_*_x64.dmg` | ~6.2 MB |
+| **Windows** | 64 位（Windows 10 / 11，推荐） | `App.Publisher_*_x64-setup.exe` | ~3.4 MB |
+| **Windows** | 64 位（企业 MSI 部署） | `App.Publisher_*_x64_en-US.msi` | ~4.6 MB |
 
 > [!TIP]
 > 首次安装完成后，后续新版本可直接在客户端左下角版本号胶囊或 **「偏好设置 → 检查更新」** 中一键下载、校验 Ed25519 数字签名并自动重启升级，无需再次手动下载安装包。
@@ -167,8 +167,9 @@
 由于当前免费开源分发版本尚未购买 Apple Developer 商业公证证书，macOS Gatekeeper 会拦截浏览器下载的应用。拖入 `Applications` 后在终端执行一行命令移除隔离属性即可正常打开：
 
 ```bash
-xattr -cr "/Applications/Android Publisher.app"
+xattr -cr "/Applications/App Publisher.app"
 ```
+> 若安装的是 `v0.2.x` 旧包名，将路径替换为 `"/Applications/Android Publisher.app"` 即可。
 </details>
 
 <details>
@@ -193,4 +194,4 @@ xattr -cr "/Applications/Android Publisher.app"
 
 ## 💬 问题反馈
 
-使用过程中如遇 Bug、应用商店接口变更或功能建议，欢迎在 **[Issues](https://github.com/liudonjun/android-publisher-releases/issues)** 提交反馈。
+使用过程中如遇 Bug、应用商店接口变更或功能建议，欢迎在 **[Issues](https://github.com/liudonjun/app-publisher-releases/issues)** 提交反馈。

@@ -2,17 +2,17 @@ import * as path from 'node:path';
 import { defineConfig } from 'rspress/config';
 
 const isVercel = Boolean(process.env.VERCEL || process.env.VERCEL_ENV);
-const docsBase = process.env.DOCS_BASE || (isVercel ? '/' : '/android-publisher-releases/');
+const docsBase = process.env.DOCS_BASE || (isVercel ? '/' : '/app-publisher-releases/');
 
 export default defineConfig({
   root: path.join(__dirname, 'docs'),
   base: docsBase,
   lang: 'zh-Hans',
-  title: 'Android Publisher',
-  description: '国内 6 大安卓应用商店发版工作台与操作手册（华为、小米、OPPO、VIVO、荣耀、腾讯应用宝）',
+  title: 'App Publisher',
+  description: 'Android 6 大商店 · 鸿蒙应用 · 元服务一站式本地发版工作台与操作手册',
   icon: '/logo.png',
   logo: '/logo.png',
-  logoText: 'Android Publisher',
+  logoText: 'App Publisher',
   globalStyles: path.join(__dirname, 'styles/index.css'),
   head: [
     ['link', { rel: 'preconnect', href: 'https://fonts.googleapis.com' }],
@@ -45,7 +45,7 @@ export default defineConfig({
       },
       {
         text: '下载',
-        link: 'https://github.com/liudonjun/android-publisher-releases/releases/latest',
+        link: 'https://github.com/liudonjun/app-publisher-releases/releases/latest',
       },
     ],
     sidebar: {
@@ -77,11 +77,11 @@ export default defineConfig({
       {
         icon: 'github',
         mode: 'link',
-        content: 'https://github.com/liudonjun/android-publisher-releases',
+        content: 'https://github.com/liudonjun/app-publisher-releases',
       },
     ],
     footer: {
-      message: 'Android Publisher · 纯 Rust + Tauri 2 本地跨平台客户端',
+      message: 'App Publisher · 纯 Rust + Tauri 2 本地跨平台多端发版工作台',
     },
   },
 });

@@ -2,7 +2,7 @@
 
 ## 1. 本地密钥安全架构
 
-Android Publisher 采用 **100% 本地零云端** 安全设计：
+App Publisher 采用 **100% 本地零云端** 安全设计：
 
 - **全程加密落盘**：6 大应用商店的 `client_secret` / `privateKey` / `access_secret` 及阿里云 OSS `accessKeySecret`，统一使用 **AES-256-GCM** 认证加密后存入本机 SQLite 数据库；导出普通 JSON 配置时默认脱敏隐藏密钥。
 - **零弹窗独立主密钥**：自 `v0.2.1` 起，加密主密钥以 `0600`（仅当前操作系统登录用户可读）权限存储在应用数据目录的 `.vault.key` 中，彻底解决了 macOS 每次热更新后因应用签名变化而反复弹出系统钥匙串密码框的问题；从旧版本升级时会自动完成一次无损迁移。
@@ -20,7 +20,7 @@ Android Publisher 采用 **100% 本地零云端** 安全设计：
 3. 客户端使用 **PBKDF2-HMAC-SHA256 + AES-256-GCM** 将全部应用配置、商店与 OSS 密钥以及偏好设置加密打包为单个 `.apvault` 文件。
 
 ### 在新电脑恢复
-1. 在新电脑安装打开 Android Publisher，进入 **「偏好设置 → 加密工作区备份与跨机迁移」**；
+1. 在新电脑安装打开 App Publisher，进入 **「偏好设置 → 加密工作区备份与跨机迁移」**；
 2. 点击 **「从加密备份恢复」**，选择 `.apvault` 文件并输入导出时设置的口令；
 3. 客户端解密校验通过后，自动将所有应用配置和密钥重新加密写入新机器的本地保险库，开箱即可直接发版。
 
@@ -31,7 +31,7 @@ Android Publisher 采用 **100% 本地零云端** 安全设计：
 ### Q1：macOS 打开提示「已损坏，无法打开」？
 在终端执行以下命令清除 Gatekeeper 隔离标记即可：
 ```bash
-xattr -cr "/Applications/Android Publisher.app"
+xattr -cr "/Applications/App Publisher.app"
 ```
 
 ### Q2：点击「检查更新」失败或 Telegram 推送连接超时？
@@ -48,4 +48,4 @@ GUI 桌面应用启动时可能未继承终端 `~/.zshrc` 里的环境变量。�
 腾讯应用宝开放平台接口拒绝包含 4 字节 Emoji 字符的更新日志，客户端在提交前会自动过滤 Emoji，确保提审一次通过。
 
 ### Q6：遇到其他 Bug 或商店接口变动去哪里反馈？
-欢迎前往 [GitHub Issues](https://github.com/liudonjun/android-publisher-releases/issues) 提交问题描述、操作系统版本与客户端版本号，我们会第一时间跟进修复。
+欢迎前往 [GitHub Issues](https://github.com/liudonjun/app-publisher-releases/issues) 提交问题描述、操作系统版本与客户端版本号，我们会第一时间跟进修复。
