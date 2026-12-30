@@ -124,10 +124,12 @@
 | `app_id` | Apple App ID（可选，留空自动按 Bundle ID 查询） | 否 |
 | `submit_mode` | `review`（完整提交 App Store 审核）或 `testflight`（仅上传 TestFlight） | 否 |
 | `release_type` | `AFTER_APPROVAL`（过审自动上架）或 `MANUAL`（过审后手动发布） | 否 |
+| `export_compliance` | `manual`（按 IPA `Info.plist` 处理，缺省时手动确认）或 `exempt`（构建 `VALID` 后自动调用 API 声明免出口管制，免开网页点「管理」） | 否 |
 
-:::tip 跨平台能力说明
+:::tip 跨平台能力与出口合规说明
 - **审核状态查询、1 分钟高频盯审与群机器人推送**：采用纯 Rust ES256 JWT 直连 App Store Connect API，**macOS 与 Windows 均可使用**。
-- **本地打包与 `.ipa` 上传**：需在 macOS 上配合 Xcode（`xcodebuild` / `xcrun altool`）执行，全程自动通过 `.p8` 临时隔离密钥完成签名与上传，免 Apple ID 密码和 2FA。
+- **本地打包与 `.ipa` 上传**：需在 macOS 上配合 Xcode（`xcodebuild` / `xcrun altool`）执行，全程自动通过 `.p8` 临时隔离密钥完成签名与上传，免 Apple ID 密码和 2FA；若同一版本+构建号已上传过（例如从 TestFlight 转正式提审），客户端会自动复用已有 `VALID` 构建。
+- **免开网页自动声明出口合规**：如应用仅使用标准/豁免加密，可将 `export_compliance` 设为 `exempt`，或在工程 `Info.plist` 中配置 `ITSAppUsesNonExemptEncryption = NO`。
 :::
 
 ---
